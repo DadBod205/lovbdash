@@ -327,7 +327,8 @@ async function fetchWithTimeout(url, ms) {
 // Public CORS proxies are free but flaky, so each is tried in turn, twice over.
 // For rock-solid loading, deploy the tiny Cloudflare Worker in lovb-proxy-worker.js
 // and paste its URL under ⚙︎ Data source — it's tried first.
-function customProxy() { return (localStorage.getItem('lovb_proxy') || '').trim(); }
+const DEFAULT_PROXY = 'https://lovb-proxy.emailmc.workers.dev';
+function customProxy() { return (localStorage.getItem('lovb_proxy') || DEFAULT_PROXY).trim(); }
 async function fetchViaProxy(target) {
   const bust = target + (target.includes('?') ? '&' : '?') + '_=' + Math.floor(Date.now() / 30000);
   const proxies = [];
@@ -354,7 +355,7 @@ async function fetchViaProxy(target) {
   throw lastErr || new Error('all proxies failed');
 }
 function editProxy() {
-  const v = prompt('Optional: your own proxy URL (e.g. https://lovb-proxy.yourname.workers.dev). Leave blank to use the free public proxies.', customProxy());
+  const v = prompt('Optional: your own proxy URL (e.g. https://lovb-proxy.yourname.workers.dev). Leave blank to use your built-in proxy (lovb-proxy.emailmc.workers.dev).', customProxy());
   if (v === null) return;
   localStorage.setItem('lovb_proxy', v.trim());
   refreshAll(true);
