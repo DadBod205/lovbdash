@@ -308,7 +308,7 @@ const CACHE_KEY = 'lovb_cache_v1_' + SEASON_YEAR;
 let DATA = { games: [], teams: {}, standings: [], news: [], fetchedAt: 0 };
 let FAVS = loadJSON('lovb_favs', []);
 let CONF = localStorage.getItem('lovb_conf') || '';
-let SCORE_RANGE = localStorage.getItem('lovb_range') || 'recent';
+let SCORE_RANGE = 'today'; // always opens on Today
 let WEEK = null;
 const ROSTER_CACHE = {};
 
